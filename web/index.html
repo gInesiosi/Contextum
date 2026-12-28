@@ -165,7 +165,7 @@
     <header>
       <div class="title-wrap">
         <h1>CONTEXTUM</h1>
-        <span class="badge">Alpha · v0.1</span>
+        <span class="badge">Beta · v2.0 - 28 December 2026</span>
       </div>
       <span class="meta" id="vocabInfo" style="margin-bottom:0;">Loading...</span>
     </header>
@@ -195,19 +195,23 @@
     <div id="revealBox" class="reveal"></div>
     <div id="list" class="list"></div>
 
-    <section class="panel" aria-label="FAQ">
-      <h2>FAQ · How this alpha works</h2>
+<section class="panel" aria-label="FAQ">
+      <h2>FAQ · How this beta works</h2>
       <details open>
         <summary>What is Contextum? How do I play?</summary>
-        <p>Contextum is a Latin word-guessing game inspired by <em>Contexto</em>, built around Caesar’s <em>De Bello Gallico</em>. Contextum was born in late 2026 as a solo student project in Aulla, Italy, with the porpouse of mixing latin and technology by creating a language-based game. AI tools were used to assist with coding and technical implementation during development. To play, type a Latin word to see its rank and similarity score compared to the hidden word: the closer the rank is to #1, the closer you are. Use <strong>Hint</strong> if you get stuck, <strong>New word</strong> to switch rounds, or <strong>Give up</strong> to reveal the answer and an example quote. Personally, I’d suggest to start with the easy mode, as from my own testing, this game turns out to be anything but easy.</p>
+        <p>Contextum is a Latin word-guessing game inspired by <em>Contexto</em>, built around Caesar’s <em>De Bello Gallico</em>, Titus Livy’s <em>Ab Urbe Condita</em> (books 1-2-6), and Cicero’s <em>Ad Familiares</em> (books 1-2). Contextum was born in late 2026 as a solo student project in Aulla, Italy, with the purpose of mixing Latin and technology by creating a language-based game. AI tools were used to assist with coding and technical implementation during development. To play, type a Latin word to see its rank and similarity score compared to the hidden word: the closer the rank is to #1, the closer you are. Use <strong>Hint</strong> if you get stuck, <strong>New word</strong> to switch rounds, or <strong>Give up</strong> to reveal the answer and an example quote. Personally, I’d suggest starting with the easy mode, as from my own testing, this game turns out to be anything but easy.</p>
+      </details>
+      <details>
+        <summary>Was AI used to build this?</summary>
+        <p>Yes. The concept, corpus selection, game design, and playtesting are human-driven, while much of the codebase and data-processing scripts were written with the help of AI assistants. Word similarities themselves are computed offline using Latin BERT, not by a live LLM.</p>
       </details>
       <details>
         <summary>Why do ranks sometimes feel morphological instead of purely semantic?</summary>
-        <p>This alpha uses static vector embeddings derived from Caesar’s <em>De Bello Gallico</em>. Because of that, part-of-speech patterns, shared roots/prefixes (such as compound verbs), and corpus contexts can weigh heavily alongside meaning. That's why you might get, for example, <em>"dimitto"</em> very close to <em>"mitto"</em>. A more semantic-focused v2 is planned later.</p>
+        <p>This beta (v2.0, 28 December 2026) upgrades from static Caesar-only vectors to 768d Latin BERT embeddings across <em>De Bello Gallico</em>, Livy (<em>Ab Urbe Condita</em> 1-2-6), and Cicero (<em>Ad Familiares</em> 1-2). The server still only reads precomputed vectors, and while meaning has become the main lead in the rankings, limited contexts and morphological similarity still impact the game.</p>
       </details>
       <details>
         <summary>How should I type my guesses (u/v, i/j, inflected forms)?</summary>
-        <p>Input is normalized to lemmas, with <strong>u/v</strong> and <strong>i/j</strong> handled flexibly. If a word isn’t in the playable Caesar lemma index, the server rejects it with a lookup message.</p>
+        <p>Input is normalized to lemmas, with <strong>u/v</strong> and <strong>i/j</strong> handled flexibly. If a word isn’t in the playable lemma index, the server rejects it with a lookup message.</p>
       </details>
       <details>
         <summary>Why is the target word sometimes missing from the revealed quote?</summary>
