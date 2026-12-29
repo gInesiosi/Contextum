@@ -171,7 +171,7 @@
     </header>
 
     <p class="motto">“Tempora mutantur, nos et mutamur in illis.”</p>
-    <p class="sub-alpha">“Gallia est omnis divisa in partes tres…” - An early-game alpha built on Caesar’s <em>De Bello Gallico</em>.</p>
+    <p class="sub-alpha">“«Facturusne operae pretium sim si a primordio urbis res populi Romani perscripserim nec satis scio nec, si sciam, dicere ausim»” - Incipit <em>Ab Urbe Condita<em>.</p>
 
     <div class="meta" id="stats">Guesses: 0 · Hints: 0</div>
 
@@ -260,7 +260,7 @@
 
     function render(data) {
       gameId = data.game_id;
-      $("vocabInfo").textContent = data.vocab_size + " lemmas · Caesar";
+      $("vocabInfo").textContent = data.vocab_size + " lemmas · Caesar / Livy / Cicero";
       $("stats").textContent = "Guesses: " + data.attempts + " · Hints: " + data.hints_used;
 
       if (data.secret) {
